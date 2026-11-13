@@ -11,3 +11,5 @@ config/airflow.cfg
 logs/
 data/
 __pycache__/
+.venv/
+venv/
