@@ -1,15 +1,20 @@
+
+# Environment variables and secrets
 .env
-logs/
+.env.*
+!.env.example
+
+# Python
 __pycache__/
-*.pyc
-data/raw/*
-data/staging/*
-!data/raw/.gitkeep
-!data/staging/.gitkeep
-config/airflow.cfg
-.env
-logs/
-data/
-__pycache__/
+*.py[cod]
 .venv/
 venv/
+
+# Airflow
+logs/
+config/airflow.cfg
+
+# Data
+data/
+!data/raw/.gitkeep
+!data/staging/.gitkeep

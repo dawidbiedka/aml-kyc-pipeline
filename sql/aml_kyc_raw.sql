@@ -64,8 +64,8 @@ CREATE TABLE IF NOT EXISTS staging.stg_transactions (
     CONSTRAINT uq_stg_transactions_hash_occ UNIQUE (txn_hash, occurrence_no)
 );
 CREATE TABLE IF NOT EXISTS staging.stg_accounts (
-    account_number    TEXT PRIMARY KEY,
-    bank_id           BIGINT,
+    account_number    TEXT NOT NULL,
+    bank_id           BIGINT NOT NULL,
     bank_name         TEXT,
     bank_country      TEXT,
     entity_id         TEXT,
@@ -76,7 +76,9 @@ CREATE TABLE IF NOT EXISTS staging.stg_accounts (
     source_file       TEXT,
     source_row_number BIGINT,
     batch_id          TEXT,
-    staged_at         TIMESTAMPTZ DEFAULT now()
+    staged_at         TIMESTAMPTZ DEFAULT now(),
+    CONSTRAINT pk_stg_accounts PRIMARY KEY (bank_id, account_number),
+    quality_issues TEXT[] NOT NULL DEFAULT '{}';
 );
 CREATE TABLE IF NOT EXISTS staging.stg_laundering_attempts (
     attempt_id          TEXT,
